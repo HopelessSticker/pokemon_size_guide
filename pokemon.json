@@ -1,5 +1,5 @@
 [
-  {"number":"001","name":"Bulbasaur","image":"","normal":{"width":null,"height":null},"available":true},
+  {"number":"001","name":"Bulbasaur","image":"images/001.jpeg","normal":{"width":null,"height":null},"available":true},
   {"number":"002","name":"Ivysaur","image":"","normal":{"width":null,"height":null},"available":true},
   {"number":"003","name":"Venusaur","image":"","normal":{"width":null,"height":null},"available":true},
   {"number":"004","name":"Charmander","image":"","normal":{"width":null,"height":null},"available":true},
