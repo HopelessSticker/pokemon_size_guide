@@ -150,11 +150,27 @@ main {
   font-size: 14px;
 }
 
-.dimensions {
+.measurement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 5px;
   margin-top: 22px;
+}
+
+.measurement-value {
   color: #239b65;
-  font-size: 34px;
+  font-size: 25px;
   font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.measurement-label {
+  color: #239b65;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
 }
 
 .measure-labels {
@@ -339,20 +355,30 @@ function showPokemon(pokemon) {
     `;
   }
 
-  let dimensionsHTML = `
+let dimensionsHTML = `
     <p class="message">Measurements not added yet.</p>
   `;
 
   if (hasWidth || hasHeight) {
     dimensionsHTML = `
-      <div class="dimensions">
-        ${hasWidth ? escapeHTML(width) : "—"} ×
-        ${hasHeight ? escapeHTML(height) : "—"} cm
-      </div>
+      <div class="measurement-grid">
 
-      <div class="measure-labels">
-        <span>WIDTH</span>
-        <span>HEIGHT</span>
+        <div>
+          <div class="measurement-value">
+            ${hasWidth ? escapeHTML(width) + " cm" : "—"}
+          </div>
+          <div class="measurement-label">WIDTH</div>
+        </div>
+
+        <div class="measurement-times">×</div>
+
+        <div>
+          <div class="measurement-value">
+            ${hasHeight ? escapeHTML(height) + " cm" : "—"}
+          </div>
+          <div class="measurement-label">HEIGHT</div>
+        </div>
+
       </div>
     `;
   }
