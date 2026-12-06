@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hopeless Sticker | Sticker Guide</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #222222;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 650px;
+      padding: 75px 24px;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      letter-spacing: 5px;
+      margin: 12px 0 45px;
+      color: #777777;
+    }
+
+    .instruction {
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      display: flex;
+      width: 100%;
+      border: 1px solid #dddddd;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 17px 20px;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      border: none;
+      background: #222222;
+      color: white;
+      padding: 0 25px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 35px;
+    }
+
+    .pokemon-card {
+      border: 1px solid #eeeeee;
+      border-radius: 16px;
+      padding: 25px;
+      display: inline-block;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .pokemon-card img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+    }
+
+    .pokemon-card h2 {
+      margin: 15px 0 5px;
+    }
+
+    .number {
+      color: #888888;
+      font-size: 14px;
+    }
+
+    .dimensions {
+      margin-top: 18px;
+      font-size: 16px;
+    }
+
+    .message {
+      color: #777777;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 65px 18px;
+      }
+
+      .brand {
+        font-size: 25px;
+      }
+
+      .search-box input {
+        padding: 15px;
+        font-size: 14px;
+      }
+
+      .search-box button {
+        padding: 0 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1 class="brand">HOPELESS STICKER</h1>
+    <p class="subtitle">STICKER GUIDE</p>
+
+    <p class="instruction">
+      Search your Pokémon by name or Pokédex number.
+    </p>
+
+    <form class="search-box" id="searchForm">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search Pokémon..."
+        autocomplete="off"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="result">
+      <p class="message">Enter a Pokémon name or number to begin.</p>
+    </div>
+  </main>
+
+  <script>
+    let pokemonList = [];
+
+    fetch("pokemon.json")
+      .then(response => {
+        if (!response.ok) throw new Error("File not found");
+        return response.json();
+      })
+      .then(data => {
+        pokemonList = data;
+      })
+      .catch(() => {
+        console.log("The Pokémon catalog has not been added yet.");
+      });
+
+    document.getElementById("searchForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const query = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+      const result = document.getElementById("result");
+
+      if (!query) {
+        result.innerHTML = '<p class="message">Enter a Pokémon name or number.</p>';
+        return;
+      }
+
+      const pokemon = pokemonList.find(item => {
+        const number = String(item.number).padStart(3, "0");
+        const name = item.name.toLowerCase();
+        const aliases = (item.aliases || []).map(alias => alias.toLowerCase());
+
+        return number === query.padStart(3, "0") ||
+          name === query ||
+          aliases.includes(query);
+      });
+
+      if (!pokemon) {
+        result.innerHTML = '<p class="message">No Pokémon found.</p>';
+        return;
+      }
+
+      result.innerHTML = `
+        <div class="pokemon-card">
+          <img src="${pokemon.image}" alt="${pokemon.name}">
+          <h2>${pokemon.name}</h2>
+          <p class="number">#${String(pokemon.number).padStart(3, "0")}</p>
+          <p class="dimensions">
+            ${pokemon.normal.width} × ${pokemon.normal.height} cm
+          </p>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
