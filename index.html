@@ -122,6 +122,19 @@ main {
   border-radius: 18px;
 }
 
+.image-placeholder {
+  width: 180px;
+  height: 180px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  border-radius: 12px;
+  color: #bbb;
+  font-size: 13px;
+}
+
 .pokemon-card img {
   width: 180px;
   height: 180px;
@@ -223,6 +236,14 @@ function normalizeNumber(value) {
   return value.replace(/^0+/, "") || "0";
 }
 
+function normalizeText(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -238,28 +259,24 @@ function findMatches(query) {
 
   if (!text) return [];
 
-  const available = pokemonList.filter(pokemon =>
-    pokemon.available === true
-  );
-
   if (/^\d+$/.test(text)) {
     const number = normalizeNumber(text);
 
-    const exact = available.filter(pokemon =>
+    const exact = pokemonList.filter(pokemon =>
       normalizeNumber(String(pokemon.number)) === number
     );
 
     if (exact.length) return exact;
 
-    return available.filter(pokemon =>
+    return pokemonList.filter(pokemon =>
       normalizeNumber(String(pokemon.number)).startsWith(number)
     );
   }
 
-  return available.filter(pokemon =>
-    pokemon.name.toLowerCase().includes(text) ||
+  return pokemonList.filter(pokemon =>
+    normalizeText(pokemon.name).includes(normalizeText(text)) ||
     (pokemon.aliases || []).some(alias =>
-      alias.toLowerCase().includes(text)
+      normalizeText(alias).includes(normalizeText(text))
     )
   );
 }
@@ -272,24 +289,27 @@ function showSuggestions(matches) {
     return;
   }
 
-  matches.slice(0, 10).forEach(pokemon => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "suggestion";
+  matches
+    .sort((a, b) => Number(a.number) - Number(b.number))
+    .slice(0, 5)
+    .forEach(pokemon => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "suggestion";
 
-    button.innerHTML = `
-      ${escapeHTML(pokemon.name)}
-      <small>#${escapeHTML(pokemon.number)}</small>
-    `;
+      button.innerHTML = `
+        ${escapeHTML(pokemon.name)}
+        <small>#${escapeHTML(pokemon.number)}</small>
+      `;
 
-    button.addEventListener("click", () => {
-      input.value = pokemon.name;
-      suggestions.style.display = "none";
-      showPokemon(pokemon);
+      button.addEventListener("click", () => {
+        input.value = pokemon.name;
+        suggestions.style.display = "none";
+        showPokemon(pokemon);
+      });
+
+      suggestions.appendChild(button);
     });
-
-    suggestions.appendChild(button);
-  });
 
   suggestions.style.display = "block";
 }
@@ -298,18 +318,49 @@ function showPokemon(pokemon) {
   const width = pokemon.normal?.width;
   const height = pokemon.normal?.height;
 
-  if (!pokemon.image || width == null || height == null) {
-    result.innerHTML =
-      '<p class="message">Pokémon information is incomplete.</p>';
-    return;
+  const hasWidth = width !== null && width !== undefined && width !== "";
+  const hasHeight = height !== null && height !== undefined && height !== "";
+
+  let imageHTML = `
+    <div class="image-placeholder">
+      Image not added yet
+    </div>
+  `;
+
+  if (pokemon.image) {
+    const imagePath = escapeHTML(pokemon.image);
+
+    imageHTML = `
+      <img
+        src="${imagePath}"
+        alt="${escapeHTML(pokemon.name)}"
+        onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>Image not added yet</div>'"
+      >
+    `;
   }
 
-  const image = escapeHTML(pokemon.image);
+  let dimensionsHTML = `
+    <p class="message">Measurements not added yet.</p>
+  `;
+
+  if (hasWidth || hasHeight) {
+    dimensionsHTML = `
+      <div class="dimensions">
+        ${hasWidth ? escapeHTML(width) : "—"} ×
+        ${hasHeight ? escapeHTML(height) : "—"} cm
+      </div>
+
+      <div class="measure-labels">
+        <span>WIDTH</span>
+        <span>HEIGHT</span>
+      </div>
+    `;
+  }
 
   result.innerHTML = `
     <div class="pokemon-card">
-      <img src="${image}" alt="${escapeHTML(pokemon.name)}"
-        onerror="this.style.display='none'">
+
+      ${imageHTML}
 
       <h2>${escapeHTML(pokemon.name)}</h2>
 
@@ -317,14 +368,8 @@ function showPokemon(pokemon) {
         #${escapeHTML(pokemon.number)}
       </p>
 
-      <div class="dimensions">
-        ${escapeHTML(width)} × ${escapeHTML(height)} cm
-      </div>
+      ${dimensionsHTML}
 
-      <div class="measure-labels">
-        <span>WIDTH</span>
-        <span>HEIGHT</span>
-      </div>
     </div>
   `;
 }
