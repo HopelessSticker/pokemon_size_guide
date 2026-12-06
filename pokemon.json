@@ -2,7 +2,7 @@
   {
     "number": "001",
     "name": "Bulbasaur",
-    "available": false,
+    "available": true,
     "image": "",
     "normal": {
       "width": null,
@@ -12,7 +12,7 @@
   {
     "number": "002",
     "name": "Ivysaur",
-    "available": false,
+    "available": true,
     "image": "",
     "normal": {
       "width": null,
@@ -22,7 +22,7 @@
   {
     "number": "003",
     "name": "Venusaur",
-    "available": false,
+    "available": true,
     "image": "",
     "normal": {
       "width": null,
