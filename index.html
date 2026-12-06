@@ -1,215 +1,381 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hopeless Sticker | Sticker Guide</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>Hopeless Sticker | Sticker Guide</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #ffffff;
-      color: #222222;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    main {
-      width: 100%;
-      max-width: 650px;
-      padding: 75px 24px;
-      text-align: center;
-    }
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
 
-    .brand {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin: 0;
-    }
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 75px 22px;
+  text-align: center;
+}
 
-    .subtitle {
-      font-size: 13px;
-      letter-spacing: 5px;
-      margin: 12px 0 45px;
-      color: #777777;
-    }
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
 
-    .instruction {
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #888;
+  margin: 12px 0 45px;
+}
 
-    .search-box {
-      display: flex;
-      width: 100%;
-      border: 1px solid #dddddd;
-      border-radius: 30px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-    }
+.instruction {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
 
-    .search-box input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      padding: 17px 20px;
-      font-size: 16px;
-    }
+.search-area {
+  position: relative;
+  width: 100%;
+}
 
-    .search-box button {
-      border: none;
-      background: #222222;
-      color: white;
-      padding: 0 25px;
-      font-size: 14px;
-      cursor: pointer;
-    }
+.search-box {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0000000d;
+}
 
-    #result {
-      margin-top: 35px;
-    }
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 17px 20px;
+  font-size: 16px;
+}
 
-    .pokemon-card {
-      border: 1px solid #eeeeee;
-      border-radius: 16px;
-      padding: 25px;
-      display: inline-block;
-      width: 100%;
-      max-width: 340px;
-    }
+.search-box button {
+  border: none;
+  background: #222;
+  color: white;
+  padding: 0 24px;
+  cursor: pointer;
+}
 
-    .pokemon-card img {
-      width: 160px;
-      height: 160px;
-      object-fit: contain;
-    }
+.suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px #00000012;
+  text-align: left;
+  overflow: hidden;
+  z-index: 10;
+}
 
-    .pokemon-card h2 {
-      margin: 15px 0 5px;
-    }
+.suggestion {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  background: white;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
 
-    .number {
-      color: #888888;
-      font-size: 14px;
-    }
+.suggestion:hover {
+  background: #f5f5f5;
+}
 
-    .dimensions {
-      margin-top: 18px;
-      font-size: 16px;
-    }
+.suggestion small {
+  color: #888;
+  float: right;
+}
 
-    .message {
-      color: #777777;
-      font-size: 14px;
-    }
+#result {
+  margin-top: 35px;
+}
 
-    @media (max-width: 480px) {
-      main {
-        padding: 65px 18px;
-      }
+.pokemon-card {
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid #eee;
+  border-radius: 18px;
+}
 
-      .brand {
-        font-size: 25px;
-      }
+.pokemon-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
 
-      .search-box input {
-        padding: 15px;
-        font-size: 14px;
-      }
+.pokemon-card h2 {
+  margin: 12px 0 5px;
+}
 
-      .search-box button {
-        padding: 0 18px;
-      }
-    }
-  </style>
+.number {
+  color: #888;
+  font-size: 14px;
+}
+
+.dimensions {
+  margin-top: 22px;
+  color: #239b65;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.measure-labels {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  margin-top: 5px;
+  color: #888;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.message {
+  color: #888;
+  font-size: 14px;
+}
+
+@media(max-width: 480px) {
+  main {
+    padding: 65px 18px;
+  }
+
+  .brand {
+    font-size: 25px;
+  }
+
+  .search-box input {
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  .search-box button {
+    padding: 0 18px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main>
-    <h1 class="brand">HOPELESS STICKER</h1>
-    <p class="subtitle">STICKER GUIDE</p>
+<main>
 
-    <p class="instruction">
-      Search your Pokémon by name or Pokédex number.
-    </p>
+<h1 class="brand">HOPELESS STICKER</h1>
+<p class="subtitle">STICKER GUIDE</p>
 
-    <form class="search-box" id="searchForm">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search Pokémon..."
-        autocomplete="off"
-      >
-      <button type="submit">Search</button>
-    </form>
+<p class="instruction">
+Search your Pokémon by name or Pokédex number.
+</p>
 
-    <div id="result">
-      <p class="message">Enter a Pokémon name or number to begin.</p>
-    </div>
-  </main>
+<div class="search-area">
 
-  <script>
-    let pokemonList = [];
+  <form class="search-box" id="searchForm">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search Pokémon..."
+      autocomplete="off"
+    >
+    <button type="submit">Search</button>
+  </form>
 
-    fetch("pokemon.json")
-      .then(response => {
-        if (!response.ok) throw new Error("File not found");
-        return response.json();
-      })
-      .then(data => {
-        pokemonList = data;
-      })
-      .catch(() => {
-        console.log("The Pokémon catalog has not been added yet.");
-      });
+  <div class="suggestions" id="suggestions"></div>
 
-    document.getElementById("searchForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+</div>
 
-      const query = document.getElementById("searchInput")
-        .value.trim().toLowerCase();
+<div id="result">
+  <p class="message">Enter a Pokémon name or number to begin.</p>
+</div>
 
-      const result = document.getElementById("result");
+</main>
 
-      if (!query) {
-        result.innerHTML = '<p class="message">Enter a Pokémon name or number.</p>';
-        return;
-      }
+<script>
+let pokemonList = [];
 
-      const pokemon = pokemonList.find(item => {
-        const number = String(item.number).padStart(3, "0");
-        const name = item.name.toLowerCase();
-        const aliases = (item.aliases || []).map(alias => alias.toLowerCase());
+const input = document.getElementById("searchInput");
+const suggestions = document.getElementById("suggestions");
+const result = document.getElementById("result");
 
-        return number === query.padStart(3, "0") ||
-          name === query ||
-          aliases.includes(query);
-      });
+function normalizeNumber(value) {
+  return value.replace(/^0+/, "") || "0";
+}
 
-      if (!pokemon) {
-        result.innerHTML = '<p class="message">No Pokémon found.</p>';
-        return;
-      }
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-      result.innerHTML = `
-        <div class="pokemon-card">
-          <img src="${pokemon.image}" alt="${pokemon.name}">
-          <h2>${pokemon.name}</h2>
-          <p class="number">#${String(pokemon.number).padStart(3, "0")}</p>
-          <p class="dimensions">
-            ${pokemon.normal.width} × ${pokemon.normal.height} cm
-          </p>
-        </div>
-      `;
+function findMatches(query) {
+  const text = query.trim().toLowerCase();
+
+  if (!text) return [];
+
+  const available = pokemonList.filter(pokemon =>
+    pokemon.available === true
+  );
+
+  if (/^\d+$/.test(text)) {
+    const number = normalizeNumber(text);
+
+    const exact = available.filter(pokemon =>
+      normalizeNumber(String(pokemon.number)) === number
+    );
+
+    if (exact.length) return exact;
+
+    return available.filter(pokemon =>
+      normalizeNumber(String(pokemon.number)).startsWith(number)
+    );
+  }
+
+  return available.filter(pokemon =>
+    pokemon.name.toLowerCase().includes(text) ||
+    (pokemon.aliases || []).some(alias =>
+      alias.toLowerCase().includes(text)
+    )
+  );
+}
+
+function showSuggestions(matches) {
+  suggestions.innerHTML = "";
+
+  if (!matches.length) {
+    suggestions.style.display = "none";
+    return;
+  }
+
+  matches.slice(0, 10).forEach(pokemon => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "suggestion";
+
+    button.innerHTML = `
+      ${escapeHTML(pokemon.name)}
+      <small>#${escapeHTML(pokemon.number)}</small>
+    `;
+
+    button.addEventListener("click", () => {
+      input.value = pokemon.name;
+      suggestions.style.display = "none";
+      showPokemon(pokemon);
     });
-  </script>
+
+    suggestions.appendChild(button);
+  });
+
+  suggestions.style.display = "block";
+}
+
+function showPokemon(pokemon) {
+  const width = pokemon.normal?.width;
+  const height = pokemon.normal?.height;
+
+  if (!pokemon.image || width == null || height == null) {
+    result.innerHTML =
+      '<p class="message">Pokémon information is incomplete.</p>';
+    return;
+  }
+
+  const image = escapeHTML(pokemon.image);
+
+  result.innerHTML = `
+    <div class="pokemon-card">
+      <img src="${image}" alt="${escapeHTML(pokemon.name)}"
+        onerror="this.style.display='none'">
+
+      <h2>${escapeHTML(pokemon.name)}</h2>
+
+      <p class="number">
+        #${escapeHTML(pokemon.number)}
+      </p>
+
+      <div class="dimensions">
+        ${escapeHTML(width)} × ${escapeHTML(height)} cm
+      </div>
+
+      <div class="measure-labels">
+        <span>WIDTH</span>
+        <span>HEIGHT</span>
+      </div>
+    </div>
+  `;
+}
+
+input.addEventListener("input", () => {
+  const matches = findMatches(input.value);
+  showSuggestions(matches);
+
+  result.innerHTML = "";
+});
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const matches = findMatches(input.value);
+  suggestions.style.display = "none";
+
+  if (!matches.length) {
+    result.innerHTML =
+      '<p class="message">No Pokémon found.</p>';
+    return;
+  }
+
+  if (matches.length === 1) {
+    showPokemon(matches[0]);
+    return;
+  }
+
+  showSuggestions(matches);
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".search-area")) {
+    suggestions.style.display = "none";
+  }
+});
+
+fetch("pokemon.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Catalog not found");
+    return response.json();
+  })
+  .then(data => {
+    pokemonList = data;
+  })
+  .catch(error => {
+    console.error("Could not load Pokémon catalog:", error);
+    result.innerHTML =
+      '<p class="message">Could not load the Pokémon catalog.</p>';
+  });
+</script>
+
 </body>
 </html>
