@@ -1,0 +1,32 @@
+[
+  {
+    "number": "001",
+    "name": "Bulbasaur",
+    "available": false,
+    "image": "",
+    "normal": {
+      "width": null,
+      "height": null
+    }
+  },
+  {
+    "number": "002",
+    "name": "Ivysaur",
+    "available": false,
+    "image": "",
+    "normal": {
+      "width": null,
+      "height": null
+    }
+  },
+  {
+    "number": "003",
+    "name": "Venusaur",
+    "available": false,
+    "image": "",
+    "normal": {
+      "width": null,
+      "height": null
+    }
+  }
+]
